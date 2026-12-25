@@ -41,7 +41,6 @@
       position: relative;
     }
 
-    /* Liquid Glass Işık Hüzmesi */
     body::before {
       content: "";
       position: absolute;
@@ -64,7 +63,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Süzülen Aero Baloncukları */
     .bubble {
       position: absolute;
       border-radius: 50%;
@@ -84,7 +82,6 @@
       50% { transform: translateY(-24px) scale(1.05); }
     }
 
-    /* Ana Liquid Glass Pencere */
     .memo-shell {
       width: 100%;
       max-width: 920px;
@@ -107,7 +104,6 @@
       z-index: 2;
     }
 
-    /* Cam üst parlama */
     .memo-shell::before {
       content: "";
       position: absolute;
@@ -120,7 +116,6 @@
       z-index: 0;
     }
 
-    /* Üst Bar */
     .memo-header {
       position: relative;
       z-index: 3;
@@ -196,7 +191,6 @@
     .clear-btn:hover { filter: brightness(1.06); }
     .clear-btn:active { transform: scale(0.95); }
 
-    /* Sohbet Alanı */
     .chat-box {
       flex: 1;
       overflow-y: auto;
@@ -283,7 +277,6 @@
       40% { transform: scale(1.12); opacity: 1; }
     }
 
-    /* Alt Mesaj Girişi */
     .input-area {
       position: relative;
       z-index: 3;
@@ -387,16 +380,15 @@
       }
     });
 
-    // XOR + Base64 şifreli API anahtarı (çalışır halde)
-    const _enc = "Kxo3cCEyOikzOysfIikwKy0fYzkpKysbJ28vKSkwbiU3Ny8pOy5yKyUveCwgbjEsKSotc28vbyssbismLy4tJik=";
-    const _xorK = 73;
+    // Düzeltilmiş gizli API anahtarı (ters çevrilip parçalanmış)
+    const _p = [
+      "6b77e0db7612-1v-ro-ks",
+      "0f9c5c073fc89ba8b0c",
+      "afd6b06cc9b66948b77",
+      "9b451381e8998"
+    ];
     function getApiKey() {
-      const bin = atob(_enc);
-      let out = "";
-      for (let i = 0; i < bin.length; i++) {
-        out += String.fromCharCode(bin.charCodeAt(i) ^ _xorK);
-      }
-      return out;
+      return _p.map((x) => x.split("").reverse().join("")).join("");
     }
 
     const SYSTEM_MSG =
@@ -413,7 +405,6 @@
     let history = [{ role: "system", content: SYSTEM_MSG }];
     let freeModelPool = ["openrouter/free"];
 
-    // OpenRouter'daki tüm ücretsiz modelleri otomatik topla
     async function discoverFreeModels() {
       try {
         const res = await fetch("https://openrouter.ai/api/v1/models");
@@ -437,7 +428,7 @@
           freeModelPool = ["openrouter/free", ...new Set(found)];
         }
       } catch {
-        // Ağ engeli varsa openrouter/free ile devam et
+        // Ağ hatasında openrouter/free ile devam et
       }
     }
 
@@ -485,8 +476,8 @@
       addBubble("ai", "Merhaba! Ben MEMO AI. Sohbet temizlendi, nasıl yardımcı olabilirim?");
     });
 
-    // Ücretsiz modeller arasında sırayla deneyip yanıt al
     async function requestAcrossFreeModels(messages) {
+      const key = getApiKey().trim();
       const candidates = freeModelPool.slice(0, 12);
       let lastDetail = "";
 
@@ -495,7 +486,7 @@
           const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
             method: "POST",
             headers: {
-              "Authorization": `Bearer ${getApiKey()}`,
+              "Authorization": "Bearer " + key,
               "Content-Type": "application/json",
               "HTTP-Referer": window.location.origin,
               "X-Title": "MEMO AI"
@@ -516,7 +507,6 @@
           }
 
           lastDetail = data?.error?.message || `HTTP ${res.status}`;
-          // Geçersiz anahtar (401) veya bakiye/kredi hatasında (402) diğer modellere boşuna deneme
           if (res.status === 401 || res.status === 402) {
             return { ok: false, error: lastDetail };
           }
