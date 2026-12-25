@@ -380,16 +380,8 @@
       }
     });
 
-    // Düzeltilmiş gizli API anahtarı (ters çevrilip parçalanmış)
-    const _p = [
-      "6b77e0db7612-1v-ro-ks",
-      "0f9c5c073fc89ba8b0c",
-      "afd6b06cc9b66948b77",
-      "9b451381e8998"
-    ];
-    function getApiKey() {
-      return _p.map((x) => x.split("").reverse().join("")).join("");
-    }
+    // Doğrudan API Anahtarı (Şifresiz)
+    const API_KEY = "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";
 
     const SYSTEM_MSG =
       "Sen MEMO AI adında zeki, yardımcı ve samimi bir yapay zekasın. " +
@@ -477,7 +469,6 @@
     });
 
     async function requestAcrossFreeModels(messages) {
-      const key = getApiKey().trim();
       const candidates = freeModelPool.slice(0, 12);
       let lastDetail = "";
 
@@ -486,7 +477,7 @@
           const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
             method: "POST",
             headers: {
-              "Authorization": "Bearer " + key,
+              "Authorization": `Bearer ${API_KEY}`,
               "Content-Type": "application/json",
               "HTTP-Referer": window.location.origin,
               "X-Title": "MEMO AI"
