@@ -1,24 +1,17 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MEMO AI</title>
+  <title>MEMO AI — Shutdown</title>
   <style>
-    :root {
-      --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.62) 0%, rgba(214, 247, 255, 0.36) 52%, rgba(175, 238, 255, 0.28) 100%);
-      --glass-edge: rgba(255, 255, 255, 0.92);
-      --ink-main: #033958;
-      --ink-sub: #09597d;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -32,12 +25,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(8px, 2vw, 24px);
+      min-height: 100dvh;
+      padding: clamp(16px, 4vw, 32px);
       background:
-        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.95) 0%, transparent 32%),
-        radial-gradient(circle at 85% 18%, rgba(135, 242, 255, 0.88) 0%, transparent 40%),
-        radial-gradient(circle at 50% 96%, rgba(112, 236, 134, 0.8) 0%, transparent 48%),
-        linear-gradient(180deg, #27b4ff 0%, #7be3ff 38%, #62d884 78%, #1e9947 100%);
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 32%),
+        radial-gradient(circle at 82% 16%, rgba(145, 242, 255, 0.85) 0%, transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(112, 236, 134, 0.78) 0%, transparent 48%),
+        linear-gradient(180deg, #2fb8ff 0%, #7de4ff 40%, #62d884 78%, #1e9947 100%);
       position: relative;
     }
 
@@ -49,16 +43,16 @@
         from 140deg at 50% 50%,
         rgba(255, 255, 255, 0.22),
         transparent 24%,
-        rgba(70, 228, 255, 0.26) 50%,
+        rgba(70, 228, 255, 0.24) 50%,
         transparent 76%,
         rgba(255, 255, 255, 0.22)
       );
       filter: blur(55px);
-      animation: liquidSpin 26s linear infinite;
+      animation: spin 26s linear infinite;
       pointer-events: none;
     }
 
-    @keyframes liquidSpin {
+    @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
@@ -66,273 +60,90 @@
     .bubble {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.25) 50%, rgba(105, 224, 255, 0.36) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.95), 0 10px 24px rgba(0, 70, 115, 0.16);
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.24) 50%, rgba(105,224,255,0.36) 100%);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: inset 0 0 18px rgba(255,255,255,0.92), 0 10px 24px rgba(0, 70, 115, 0.16);
       pointer-events: none;
-      animation: floatBubble 15s infinite ease-in-out;
+      animation: floatUp 14s infinite ease-in-out;
     }
-    .b1 { width: clamp(64px, 11vw, 135px); height: clamp(64px, 11vw, 135px); left: 4%; bottom: -25px; animation-duration: 16s; }
-    .b2 { width: clamp(42px, 7vw, 82px); height: clamp(42px, 7vw, 82px); left: 16%; top: 11%; animation-duration: 12s; animation-delay: 2s; }
-    .b3 { width: clamp(80px, 13vw, 160px); height: clamp(80px, 13vw, 160px); right: 3%; bottom: -30px; animation-duration: 18s; animation-delay: 1s; }
-    .b4 { width: clamp(36px, 6vw, 66px); height: clamp(36px, 6vw, 66px); right: 18%; top: 9%; animation-duration: 11s; animation-delay: 3s; }
+    .b1 { width: clamp(64px, 12vw, 140px); height: clamp(64px, 12vw, 140px); left: 5%; bottom: -25px; animation-duration: 16s; }
+    .b2 { width: clamp(42px, 7vw, 84px); height: clamp(42px, 7vw, 84px); left: 18%; top: 12%; animation-duration: 11s; animation-delay: 2s; }
+    .b3 { width: clamp(82px, 14vw, 165px); height: clamp(82px, 14vw, 165px); right: 4%; bottom: -30px; animation-duration: 18s; animation-delay: 1s; }
+    .b4 { width: clamp(36px, 6vw, 68px); height: clamp(36px, 6vw, 68px); right: 20%; top: 10%; animation-duration: 10s; animation-delay: 3s; }
 
-    @keyframes floatBubble {
+    @keyframes floatUp {
       0%, 100% { transform: translateY(0) scale(1); }
       50% { transform: translateY(-24px) scale(1.05); }
     }
 
-    .memo-shell {
-      width: 100%;
-      max-width: 920px;
-      height: calc(100dvh - clamp(16px, 4vw, 48px));
-      max-height: 840px;
-      display: flex;
-      flex-direction: column;
-      border-radius: clamp(18px, 2.5vw, 28px);
-      background: var(--glass-surface);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border: 1.5px solid var(--glass-edge);
-      box-shadow:
-        0 24px 60px rgba(0, 56, 90, 0.35),
-        inset 0 2px 0 rgba(255, 255, 255, 0.98),
-        inset 0 -3px 14px rgba(0, 145, 210, 0.2),
-        inset 0 0 30px rgba(255, 255, 255, 0.28);
-      overflow: hidden;
+    .glass-card {
       position: relative;
       z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      padding: clamp(32px, 6vw, 56px) clamp(22px, 5vw, 48px);
+      text-align: center;
+      border-radius: clamp(20px, 3vw, 30px);
+      background: linear-gradient(155deg, rgba(255,255,255,0.68) 0%, rgba(220,248,255,0.42) 55%, rgba(185,240,255,0.34) 100%);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 24px 60px rgba(0, 56, 90, 0.34),
+        inset 0 2px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -3px 14px rgba(0, 145, 210, 0.18);
+      overflow: hidden;
     }
 
-    .memo-shell::before {
+    .glass-card::before {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 44%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
+      height: 48%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 100%);
       pointer-events: none;
-      z-index: 0;
-    }
-
-    .memo-header {
-      position: relative;
-      z-index: 3;
-      padding: clamp(10px, 1.8vw, 15px) clamp(14px, 2.4vw, 22px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.86) 0%,
-        rgba(182, 236, 255, 0.56) 49%,
-        rgba(92, 202, 248, 0.48) 50%,
-        rgba(156, 232, 255, 0.62) 100%
-      );
-      border-bottom: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 4px 16px rgba(0, 88, 138, 0.14);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
     }
 
     .orb {
-      width: clamp(36px, 5vw, 46px);
-      height: clamp(36px, 5vw, 46px);
+      width: clamp(54px, 9vw, 72px);
+      height: clamp(54px, 9vw, 72px);
+      margin: 0 auto clamp(18px, 3vw, 24px);
       border-radius: 50%;
       background: radial-gradient(circle at 30% 24%, #ffffff 0%, #8bf4ff 28%, #00a2ff 64%, #004d88 100%);
-      border: 2px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 6px 14px rgba(0, 95, 175, 0.38), inset 0 2px 4px rgba(255, 255, 255, 0.92);
+      border: 2.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 20px rgba(0, 95, 175, 0.36), inset 0 2px 5px rgba(255, 255, 255, 0.92);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       font-weight: 900;
-      font-size: clamp(16px, 2.4vw, 20px);
-      text-shadow: 0 1px 4px rgba(0, 35, 70, 0.65);
-      flex-shrink: 0;
+      font-size: clamp(24px, 4vw, 32px);
+      text-shadow: 0 2px 5px rgba(0, 35, 70, 0.6);
+      position: relative;
+      z-index: 1;
     }
 
-    .brand-info h1 {
-      font-size: clamp(17px, 2.5vw, 21px);
+    h1 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(24px, 5vw, 42px);
       font-weight: 800;
-      color: var(--ink-main);
+      color: #033958;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
-      line-height: 1.1;
+      line-height: 1.2;
+      margin-bottom: clamp(10px, 2vw, 14px);
+      letter-spacing: -0.3px;
     }
 
-    .brand-info span {
-      display: block;
-      font-size: clamp(11px, 1.5vw, 12px);
-      color: var(--ink-sub);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .clear-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
-      background: linear-gradient(180deg, #f3fff5 0%, #86ea96 49%, #3ec754 50%, #7de88e 100%);
-      color: #064412;
-      font-size: clamp(11.5px, 1.5vw, 12.5px);
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 3px 8px rgba(0, 90, 25, 0.2), inset 0 1px 0 #ffffff;
-      transition: transform 0.12s, filter 0.12s;
-      flex-shrink: 0;
-    }
-
-    .clear-btn:hover { filter: brightness(1.06); }
-    .clear-btn:active { transform: scale(0.95); }
-
-    .chat-box {
-      flex: 1;
-      overflow-y: auto;
-      padding: clamp(12px, 2.2vw, 20px);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    p {
       position: relative;
-      z-index: 2;
-      scroll-behavior: smooth;
-    }
-
-    .chat-box::-webkit-scrollbar { width: 8px; }
-    .chat-box::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.75);
-      border-radius: 999px;
-      border: 2px solid transparent;
-      background-clip: content-box;
-    }
-
-    .bubble-msg {
-      max-width: min(84%, 650px);
-      padding: 11px 15px;
-      border-radius: 18px;
-      font-size: clamp(13.5px, 1.8vw, 14.5px);
-      line-height: 1.54;
-      word-wrap: break-word;
-      white-space: pre-wrap;
-      user-select: text;
-      -webkit-user-select: text;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 5px 16px rgba(0, 65, 105, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
-    }
-
-    .bubble-msg.user {
-      align-self: flex-end;
-      background: linear-gradient(180deg, rgba(162, 232, 255, 0.92) 0%, rgba(66, 184, 248, 0.86) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.94);
-      color: #022a44;
-      border-bottom-right-radius: 6px;
-    }
-
-    .bubble-msg.ai {
-      align-self: flex-start;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(232, 250, 255, 0.76) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
-      color: #05334e;
-      border-bottom-left-radius: 6px;
-    }
-
-    .who {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      color: #006da6;
-      letter-spacing: 0.3px;
-    }
-
-    .bubble-msg.user .who {
-      color: #03456b;
-      text-align: right;
-    }
-
-    .dots {
-      display: inline-flex;
-      gap: 4px;
-      align-items: center;
-      padding: 4px 2px;
-    }
-    .dots span {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #0095e8;
-      animation: dotPulse 1.2s infinite ease-in-out;
-    }
-    .dots span:nth-child(2) { animation-delay: 0.2s; }
-    .dots span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes dotPulse {
-      0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
-      40% { transform: scale(1.12); opacity: 1; }
-    }
-
-    .input-area {
-      position: relative;
-      z-index: 3;
-      padding: clamp(10px, 1.8vw, 14px) clamp(12px, 2.2vw, 18px);
-      display: flex;
-      gap: 9px;
-      align-items: flex-end;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(190, 238, 255, 0.72) 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.9);
-    }
-
-    textarea#msgInput {
-      flex: 1;
-      resize: none;
-      min-height: 44px;
-      max-height: 115px;
-      padding: 11px 16px;
-      border-radius: 22px;
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--ink-main);
-      font-family: inherit;
-      font-size: clamp(13.5px, 1.8vw, 14.5px);
-      outline: none;
-      box-shadow: inset 0 2px 6px rgba(0, 75, 120, 0.14), 0 1px 0 rgba(255, 255, 255, 0.9);
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    textarea#msgInput:focus {
-      background: rgba(255, 255, 255, 0.97);
-      box-shadow: 0 0 0 3px rgba(56, 208, 255, 0.45), inset 0 2px 6px rgba(0, 75, 120, 0.12);
-    }
-
-    button#sendBtn {
-      height: 44px;
-      padding: 0 clamp(16px, 2.8vw, 24px);
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
-      background: linear-gradient(180deg, #b8f2ff 0%, #34c2ff 48%, #008ce6 50%, #35bcff 100%);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: clamp(13px, 1.8vw, 14px);
-      cursor: pointer;
-      text-shadow: 0 1px 3px rgba(0, 45, 90, 0.55);
-      box-shadow: 0 5px 14px rgba(0, 110, 195, 0.35), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
-      transition: transform 0.12s, filter 0.12s;
-      flex-shrink: 0;
-    }
-
-    button#sendBtn:hover { filter: brightness(1.07); }
-    button#sendBtn:active { transform: scale(0.95); }
-    button#sendBtn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    @media (max-width: 600px) {
-      .bubble-msg { max-width: 92%; }
+      z-index: 1;
+      font-size: clamp(16px, 3vw, 22px);
+      font-weight: 700;
+      color: #075f85;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
   </style>
 </head>
@@ -342,32 +153,13 @@
   <div class="bubble b3"></div>
   <div class="bubble b4"></div>
 
-  <main class="memo-shell">
-    <header class="memo-header">
-      <div class="brand">
-        <div class="orb">M</div>
-        <div class="brand-info">
-          <h1>MEMO AI</h1>
-          <span>Frutiger Aero • Liquid Glass</span>
-        </div>
-      </div>
-      <button id="clearBtn" class="clear-btn" type="button">Temizle</button>
-    </header>
-
-    <section id="chatBox" class="chat-box">
-      <div class="bubble-msg ai">
-        <span class="who">MEMO AI</span>Merhaba! Ben MEMO AI. Sana nasıl yardımcı olabilirim?
-      </div>
-    </section>
-
-    <form id="chatForm" class="input-area" autocomplete="off">
-      <textarea id="msgInput" rows="1" placeholder="MEMO AI'ya yaz..." required></textarea>
-      <button id="sendBtn" type="submit">Gönder</button>
-    </form>
+  <main class="glass-card">
+    <div class="orb">L</div>
+    <h1>MEMO AI has been shutdown</h1>
+    <p>Replaced by Lentor AI</p>
   </main>
 
   <script>
-    // Sağ tık ve geliştirici kısayollarını engelle
     document.addEventListener("contextmenu", (e) => e.preventDefault());
     document.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
@@ -378,162 +170,6 @@
       ) {
         e.preventDefault();
       }
-    });
-
-    // Doğrudan API Anahtarı (Şifresiz)
-    const API_KEY = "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";
-
-    const SYSTEM_MSG =
-      "Sen MEMO AI adında zeki, yardımcı ve samimi bir yapay zekasın. " +
-      "Kendini her zaman 'MEMO AI' olarak tanıt. Başka bir model, şirket veya marka adıyla kendini tanıtma. " +
-      "Kullanıcı Türkçe yazıyorsa akıcı ve anlaşılır Türkçe ile yanıt ver.";
-
-    const chatBox = document.getElementById("chatBox");
-    const chatForm = document.getElementById("chatForm");
-    const msgInput = document.getElementById("msgInput");
-    const sendBtn = document.getElementById("sendBtn");
-    const clearBtn = document.getElementById("clearBtn");
-
-    let history = [{ role: "system", content: SYSTEM_MSG }];
-    let freeModelPool = ["openrouter/free"];
-
-    async function discoverFreeModels() {
-      try {
-        const res = await fetch("https://openrouter.ai/api/v1/models");
-        if (!res.ok) return;
-        const json = await res.json();
-        const found = (json.data || [])
-          .filter((m) => {
-            const id = (m.id || "").trim();
-            const pricing = m.pricing || {};
-            const isZeroPrice =
-              String(pricing.prompt) === "0" && String(pricing.completion) === "0";
-            const isFreeVariant = id.endsWith(":free") || isZeroPrice;
-            const outMod = m.architecture?.output_modalities || ["text"];
-            const supportsTextOut =
-              !Array.isArray(outMod) || outMod.includes("text") || outMod.length === 0;
-            return id && id !== "openrouter/free" && isFreeVariant && supportsTextOut;
-          })
-          .map((m) => m.id);
-
-        if (found.length > 0) {
-          freeModelPool = ["openrouter/free", ...new Set(found)];
-        }
-      } catch {
-        // Ağ hatasında openrouter/free ile devam et
-      }
-    }
-
-    discoverFreeModels();
-
-    function addBubble(role, text) {
-      const el = document.createElement("div");
-      el.className = `bubble-msg ${role}`;
-      const who = document.createElement("span");
-      who.className = "who";
-      who.textContent = role === "user" ? "Sen" : "MEMO AI";
-      const body = document.createElement("span");
-      body.textContent = text;
-      el.appendChild(who);
-      el.appendChild(body);
-      chatBox.appendChild(el);
-      chatBox.scrollTop = chatBox.scrollHeight;
-      return el;
-    }
-
-    function addTyping() {
-      const el = document.createElement("div");
-      el.className = "bubble-msg ai";
-      el.innerHTML = '<span class="who">MEMO AI</span><div class="dots"><span></span><span></span><span></span></div>';
-      chatBox.appendChild(el);
-      chatBox.scrollTop = chatBox.scrollHeight;
-      return el;
-    }
-
-    msgInput.addEventListener("input", () => {
-      msgInput.style.height = "auto";
-      msgInput.style.height = Math.min(msgInput.scrollHeight, 115) + "px";
-    });
-
-    msgInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        chatForm.requestSubmit();
-      }
-    });
-
-    clearBtn.addEventListener("click", () => {
-      history = [{ role: "system", content: SYSTEM_MSG }];
-      chatBox.innerHTML = "";
-      addBubble("ai", "Merhaba! Ben MEMO AI. Sohbet temizlendi, nasıl yardımcı olabilirim?");
-    });
-
-    async function requestAcrossFreeModels(messages) {
-      const candidates = freeModelPool.slice(0, 12);
-      let lastDetail = "";
-
-      for (const modelId of candidates) {
-        try {
-          const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${API_KEY}`,
-              "Content-Type": "application/json",
-              "HTTP-Referer": window.location.origin,
-              "X-Title": "MEMO AI"
-            },
-            body: JSON.stringify({
-              model: modelId,
-              messages
-            })
-          });
-
-          const data = await res.json().catch(() => ({}));
-
-          if (res.ok) {
-            const content = data?.choices?.[0]?.message?.content;
-            if (typeof content === "string" && content.trim()) {
-              return { ok: true, text: content.trim() };
-            }
-          }
-
-          lastDetail = data?.error?.message || `HTTP ${res.status}`;
-          if (res.status === 401 || res.status === 402) {
-            return { ok: false, error: lastDetail };
-          }
-        } catch (err) {
-          lastDetail = err?.message || "Ağ hatası";
-        }
-      }
-
-      return { ok: false, error: lastDetail || "Ücretsiz modeller şu an yanıt veremedi." };
-    }
-
-    chatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const prompt = msgInput.value.trim();
-      if (!prompt) return;
-
-      msgInput.value = "";
-      msgInput.style.height = "44px";
-      sendBtn.disabled = true;
-
-      addBubble("user", prompt);
-      history.push({ role: "user", content: prompt });
-
-      const typingEl = addTyping();
-      const result = await requestAcrossFreeModels(history);
-      typingEl.remove();
-
-      if (result.ok) {
-        history.push({ role: "assistant", content: result.text });
-        addBubble("ai", result.text);
-      } else {
-        addBubble("ai", `Şu an yanıt alınamadı (${result.error}). Birazdan tekrar deneyebilirsin.`);
-      }
-
-      sendBtn.disabled = false;
-      msgInput.focus();
     });
   </script>
 </body>
